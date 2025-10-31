@@ -131,10 +131,21 @@ func handlePriceLookup(w http.ResponseWriter, r *http.Request) {
         Stats:           stats,
     }
 
+    // Ensure empty arrays instead of null in JSON
+    if res.Last5Sales == nil {
+        res.Last5Sales = make([]CardPriceData, 0)
+    }
+    if res.CurrentListings == nil {
+        res.CurrentListings = make([]CardPriceData, 0)
+    }
+
     // store cache (best-effort)
     _ = storeCache(key, res)
     // append historical sales (best-effort)
     insertHistoricalSales(key, sales)
+
+    // basic debug log of counts
+    log.Printf("scrape completed: sales=%d listings=%d warnings=%d", len(sales), len(listings), len(warnings))
 
     writeJSON(w, res)
 }

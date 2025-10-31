@@ -23,9 +23,15 @@ func scrapeTCGPlayerListings(cardName, language string, perCondition int) ([]Car
 
     c := colly.NewCollector(
         colly.AllowedDomains("www.tcgplayer.com", "tcgplayer.com"),
+        colly.UserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
     )
     c.SetRequestTimeout(12 * time.Second)
     _ = c.Limit(&colly.LimitRule{DomainGlob: "*", RandomDelay: 500 * time.Millisecond, Parallelism: 2})
+    c.OnRequest(func(r *colly.Request) {
+        r.Headers.Set("Accept-Language", "en-US,en;q=0.9")
+        r.Headers.Set("Cache-Control", "no-cache")
+        r.Headers.Set("Pragma", "no-cache")
+    })
 
     // On listing rows (best-effort; TCGPlayer DOM changes over time)
     c.OnHTML(".listing-item", func(e *colly.HTMLElement) {
