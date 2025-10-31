@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+**/*.log
+*.db
+tmp
+dist
+.DS_Store
+.cursor
+.vscode
+.idea
+.devcontainer
+
+

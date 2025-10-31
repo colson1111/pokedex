@@ -1,0 +1,25 @@
+# binaries / builds
+bin/
+dist/
+coverage/
+
+# local databases
+*.db
+pokedex.db
+
+# env / secrets
+.env
+
+# editors / OS
+.DS_Store
+.vscode/
+.idea/
+.cursor/
+
+# node (if any)
+node_modules/
+
+# misc
+tmp/
+
+
